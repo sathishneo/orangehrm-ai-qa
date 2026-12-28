@@ -1,0 +1,19 @@
+{
+  "name": "orangehrm-ai-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright UI + API automation framework for OrangeHRM with an AI-assisted QA workflow",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --project=chromium",
+    "test:api": "playwright test --project=api",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:headed": "playwright test --project=chromium --headed",
+    "test:debug": "playwright test --project=chromium --debug",
+    "report": "playwright show-report reports/html"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

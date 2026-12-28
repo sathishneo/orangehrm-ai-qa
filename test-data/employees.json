@@ -1,0 +1,16 @@
+{
+  "ui": {
+    "baseFirstName": "SDET",
+    "baseLastName": "Probe",
+    "middleName": "Automation"
+  },
+  "api": {
+    "baseFirstName": "ApiQA",
+    "baseLastName": "Contract",
+    "middleName": "Auto"
+  },
+  "directorySearchHints": [
+    "Peter",
+    "Ravi"
+  ]
+}

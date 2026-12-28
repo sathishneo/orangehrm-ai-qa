@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Test output
+test-results/
+reports/html/
+playwright-report/
+allure-results/
+allure-report/
+
+# Auth artifacts (contain session data — never commit)
+auth/*.json
+!auth/.gitkeep
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Tooling & misc
+.playwright-mcp/
+.DS_Store
+Thumbs.db
