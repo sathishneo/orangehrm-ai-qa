@@ -16,7 +16,6 @@ orangehrm-ai-qa/
 ├── pages/                  # Page Object Models (one class per module)
 ├── reports/                # HTML report output (reports/html)
 ├── requirements/           # functional requirements + traceability
-├── screenshots/            # reserved for visual baselines
 ├── test-cases/             # test case matrix
 ├── test-data/              # JSON datasets (credentials, employees)
 ├── test-plans/             # test plans
