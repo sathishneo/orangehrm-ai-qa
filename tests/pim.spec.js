@@ -10,7 +10,9 @@ test.describe('PIM', () => {
     await expect(pimPage.employeeTable).toBeVisible();
     await expect(pimPage.recordsFound).toContainText(/\(\d+\)\s*Records Found/);
     await expect(pimPage.addButton).toBeVisible();
-    await expect(pimPage.pagination).toBeVisible();
+    /* Pagination is NOT asserted: OrangeHRM only renders the pagination nav
+       when records span multiple pages (verified: absent with 9 records).
+       Use pimPage.pagination in data-heavy instances if needed. */
   });
 
   test('@smoke add employee through the UI form', async ({ pimPage, page }) => {

@@ -4,8 +4,9 @@
  *
  * Verified against OrangeHRM OS 5.9.1: the list exposes filters (Employee
  * Name, Employee Id, Employment Status, Include, Supervisor Name, Job Title,
- * Sub Unit), Reset/Search buttons, an "Add" button, a "(N) Records Found"
- * counter, a sortable table and pagination. The Add Employee form has
+ * Sub Unit), Reset/Search buttons, an "Add" button and a "(N) Records Found"
+ * counter above a sortable table. The pagination nav ("Pagination Navigation")
+ * only renders when records span multiple pages. The Add Employee form has
  * First/Middle/Last Name textboxes, a pre-filled Employee Id, a "Create Login
  * Details" checkbox and Cancel/Save buttons.
  */

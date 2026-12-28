@@ -13,7 +13,12 @@ export class DashboardPage {
     this.page = page;
     this.heading = page.getByRole('heading', { name: 'Dashboard', level: 6 });
     this.sideNav = page.getByRole('navigation', { name: 'Sidepanel' });
-    this.profilePicture = page.getByRole('img', { name: 'profile picture' });
+    /* Scoped to the topbar (banner): dashboard widgets can render other
+       imgs with alt "profile picture", which would cause a strict-mode
+       violation on an unscoped locator (verified in a failed run). */
+    this.profilePicture = page
+      .getByRole('banner')
+      .getByRole('img', { name: 'profile picture' });
 
     /* Dashboard widgets */
     this.timeAtWorkWidget = page.getByText('Time at Work', { exact: true });
