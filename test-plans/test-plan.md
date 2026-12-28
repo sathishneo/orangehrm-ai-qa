@@ -54,5 +54,5 @@ published in Jenkins; failure evidence (trace/screenshot/video) archived.
 
 - Executable suite: `tests/` (UI) + `api-tests/` (API), 3 config projects.
 - Jenkins pipeline with JUnit + HTML publishing.
-- AI-QA agents (`.claude/agents/`) to keep plans/scenarios/cases in sync as
-  coverage grows.
+- Planning artifacts (`requirements/`, `test-plans/`, `test-scenarios/`,
+  `test-cases/`) kept in sync as coverage grows.

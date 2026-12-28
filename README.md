@@ -23,7 +23,6 @@ orangehrm-ai-qa/
 ├── test-scenarios/         # scenario catalog
 ├── tests/                  # UI specs + auth.setup.js (project: chromium)
 ├── utils/                  # config, data factory, API client, data loaders
-├── .claude/agents/         # AI-QA agent definitions (planner/generator/healer)
 ├── Jenkinsfile             # Windows Jenkins pipeline
 └── playwright.config.js    # 3 projects: setup → chromium + api
 ```
@@ -77,16 +76,18 @@ See `docs/architecture.md` for the full design document.
 artifacts. Reports only publish when cleanup succeeded and tests actually
 started (guard flags pattern).
 
-## AI-QA workflow
+## QA documentation
 
-`.claude/agents/` defines three agents used to extend coverage:
+Coverage is planned and tracked with plain markdown artifacts:
 
-- **test-planner** — turns requirements/features into plans, scenarios, cases
-- **test-generator** — scaffolds POMs/specs following repo conventions
-- **test-healer** — triages failures and repairs specs/POMs
+- `requirements/requirements.md` — functional + non-functional requirements
+  (FR/NFR traceability)
+- `test-plans/test-plan.md` — scope, approach, risks, entry/exit criteria
+- `test-scenarios/test-scenarios.md` — scenario catalog (SC-xx) per module
+- `test-cases/test-cases.md` — case matrix (TC-xx) mapped to specs, projects
+  and tags
 
-They consume/produce the markdown artifacts in `requirements/`,
-`test-plans/`, `test-scenarios/` and `test-cases/`.
+Keep these in sync as coverage grows: new scenario → new case row → new spec.
 
 ## Notes & known limitations
 
