@@ -23,7 +23,9 @@ orangehrm-ai-qa/
 ├── test-scenarios/         # scenario catalog
 ├── tests/                  # UI specs + auth.setup.js (project: chromium)
 ├── utils/                  # config, data factory, API client, data loaders
+├── .env.example            # documented environment overrides
 ├── Jenkinsfile             # Windows Jenkins pipeline
+├── package.json            # scripts + @playwright/test (only dependency)
 └── playwright.config.js    # 3 projects: setup → chromium + api
 ```
 

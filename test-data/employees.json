@@ -8,9 +8,5 @@
     "baseFirstName": "ApiQA",
     "baseLastName": "Contract",
     "middleName": "Auto"
-  },
-  "directorySearchHints": [
-    "Peter",
-    "Ravi"
-  ]
+  }
 }

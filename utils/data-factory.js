@@ -1,7 +1,10 @@
+import { employees } from './test-data.js';
+
 /**
  * Test-data factories.
  *
- * Generated data is unique per run so repeated executions against the
+ * Base names come from test-data/employees.json (data/code separation);
+ * generated data is unique per run so repeated executions against the
  * shared public demo instance never collide with existing records.
  */
 
@@ -13,10 +16,11 @@ export function uniqueSuffix() {
 /** Builds a unique employee payload for the Add Employee UI form. */
 export function buildUiEmployee(overrides = {}) {
   const suffix = uniqueSuffix();
+  const base = employees.ui;
   return {
-    firstName: `SdetUi${suffix.slice(0, 5)}`,
-    middleName: 'Auto',
-    lastName: `UiTest${suffix.slice(5, 10)}`,
+    firstName: `${base.baseFirstName}${suffix.slice(0, 5)}`,
+    middleName: base.middleName,
+    lastName: `${base.baseLastName}${suffix.slice(5, 10)}`,
     ...overrides,
   };
 }
@@ -24,10 +28,11 @@ export function buildUiEmployee(overrides = {}) {
 /** Builds a unique employee payload for the PIM API (POST /pim/employees). */
 export function buildApiEmployee(overrides = {}) {
   const suffix = uniqueSuffix();
+  const base = employees.api;
   return {
-    firstName: `SdetApi${suffix.slice(0, 5)}`,
-    middleName: 'Auto',
-    lastName: `ApiTest${suffix.slice(5, 10)}`,
+    firstName: `${base.baseFirstName}${suffix.slice(0, 5)}`,
+    middleName: base.middleName,
+    lastName: `${base.baseLastName}${suffix.slice(5, 10)}`,
     ...overrides,
   };
 }

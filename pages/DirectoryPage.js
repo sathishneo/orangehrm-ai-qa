@@ -19,10 +19,16 @@ export class DirectoryPage {
     await this.page.goto('/web/index.php/directory/viewDirectory');
   }
 
-  /** The directory card whose visible text contains the given employee name. */
+  /**
+   * The directory card whose visible text contains the given employee name.
+   * Chained filters + .last() select the deepest matching div (the card
+   * itself) instead of the outermost page-level container .first() returns.
+   */
   cardByName(name) {
-    return this.page.locator('div', { has: this.page.getByText(name, { exact: false }) })
+    return this.page
+      .locator('div')
+      .filter({ has: this.page.getByText(name, { exact: false }) })
       .filter({ has: this.page.getByRole('img', { name: 'Profile Picture' }) })
-      .first();
+      .last();
   }
 }
