@@ -78,6 +78,27 @@ See `docs/architecture.md` for the full design document.
 artifacts. Reports only publish when cleanup succeeded and tests actually
 started (guard flags pattern).
 
+### Jenkins job setup
+
+One-time configuration for the pipeline job (e.g. `orangehrm-ai-qa`):
+
+1. **New Item** → name → **Pipeline** type.
+2. **Pipeline** section → Definition: **Pipeline script from SCM**
+   - SCM: **Git**
+   - Repository URL: `https://github.com/sathishneo/orangehrm-ai-qa.git`
+   - Credentials: *None* (public repository)
+   - Branch: `*/main`
+   - Script Path: `Jenkinsfile`
+3. **Required plugins**: Git + Pipeline (suggested-plugin set), **HTML
+   Publisher** (for the `publishHTML` step) and **JUnit** (test-trend graph
+   from `test-results/junit.xml`).
+4. No job-level environment variables are required — `utils/config.js`
+   falls back to `test-data/users.json` defaults. To test a different
+   instance, uncomment the `ORANGEHRM_*` entries in the Jenkinsfile
+   `environment {}` block.
+5. Optional: **Poll SCM** trigger `H/5 * * * *` for build-on-push behavior
+   (webhooks require a publicly reachable Jenkins instance).
+
 ## QA documentation
 
 Coverage is planned and tracked with plain markdown artifacts:
