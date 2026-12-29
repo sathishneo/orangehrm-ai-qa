@@ -75,12 +75,11 @@ test.describe('PIM Employees API', () => {
 
   test('invalid query parameter returns the 422 error contract', async ({ request }) => {
     const api = new OrangeHrmApiClient(request, config.baseURL);
-    const response = await api.request.get(api.apiPath('/pim/employees'), {
-      params: { filters: 'invalid' },
+    const { response, body } = await api.getJson('/pim/employees', {
+      filters: 'invalid',
     });
 
     expect(response.status()).toBe(422);
-    const body = await response.json();
     expect(body.error).toMatchObject({
       status: '422',
       message: 'Invalid Parameter',

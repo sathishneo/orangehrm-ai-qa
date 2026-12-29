@@ -29,6 +29,7 @@ Case matrix mapping scenarios to automated specs. Status: ✅ implemented.
 | TC-23 | SC-08 | Action summary groups | `api-tests/dashboard.api.spec.js` › "@smoke action summary returns pending-action groups" | api | @smoke |
 | TC-24 | SC-08 | Shortcuts feature flags | `api-tests/dashboard.api.spec.js` › "shortcuts expose leave/time feature flags" | api | — |
 | TC-25 | SC-08 | Leaves-by-date param | `api-tests/dashboard.api.spec.js` › "employees-on-leave accepts a date parameter" | api | — |
+| TC-26 | SC-03 | Empty-name submit blocked by validation | `tests/pim.spec.js` › "empty-name submit is blocked by validation — stays on the form" | chromium | — |
 
 > Note: `tests/auth.setup.js` is infrastructure (session persistence), not a
 > test case — it runs before both dependent projects.

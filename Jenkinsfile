@@ -1,5 +1,7 @@
 pipeline {
 
+    // NOTE: 'bat' steps require a Windows agent. On mixed-platform Jenkins,
+    // pin the label explicitly, e.g.: agent { label 'windows' }
     agent any
 
     environment {

@@ -26,23 +26,23 @@ export class OrangeHrmApiClient {
     return `${this.baseURL}/web/index.php/api/v2${normalized}`;
   }
 
-  /** GET returning { response, body } — body is parsed JSON on success, null otherwise. */
+  /** GET returning { response, body } — body is parsed JSON when possible (null otherwise). */
   async getJson(path, params = {}) {
     const response = await this.request.get(this.apiPath(path), {
       headers: { Accept: 'application/json' },
       params,
     });
-    const body = response.ok() ? await response.json().catch(() => null) : null;
+    const body = await response.json().catch(() => null);
     return { response, body };
   }
 
-  /** POST returning { response, body }. */
+  /** POST returning { response, body } — body is parsed JSON when possible (null otherwise). */
   async postJson(path, data) {
     const response = await this.request.post(this.apiPath(path), {
       headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
       data,
     });
-    const body = response.ok() ? await response.json().catch(() => null) : null;
+    const body = await response.json().catch(() => null);
     return { response, body };
   }
 }

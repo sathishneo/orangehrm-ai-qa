@@ -18,9 +18,10 @@ cases (see `test-cases/test-cases.md`).
 - Quick Launch "Apply Leave" shortcut opens the leave module.
 
 ## SC-03 PIM (Employees)
-- Employee list loads with records counter, table and pagination. `@smoke`
+- Employee list loads with records counter and table. `@smoke`
 - Add Employee form opens from the list; saving persists a uniquely named
   employee findable via search. `@smoke`
+- Empty-name submit is blocked by required-field validation (form stays open).
 - Name search filters the list (unique term matches nothing pre-existing).
 
 ## SC-04 Leave
