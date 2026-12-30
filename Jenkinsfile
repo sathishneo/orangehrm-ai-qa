@@ -4,12 +4,26 @@ pipeline {
     // pin the label explicitly, e.g.: agent { label 'windows' }
     agent any
 
+    // Build parameters — Jenkins registers these on the first run with this
+    // Jenkinsfile; until then the defaults below apply. After that first run
+    // the job sidebar shows "Build with Parameters".
+    parameters {
+        choice(name: 'ENVIRONMENT',
+               choices: ['qa', 'dev', 'preprod'],
+               description: 'Target environment — selects the .env.<name> baseline consumed by utils/config.js.')
+        choice(name: 'SUITE',
+               choices: ['ALL', 'SMOKE', 'SANITY', 'REGRESSION'],
+               description: 'Test tier — ALL runs the full suite; SMOKE/SANITY/REGRESSION map to --grep @smoke / @sanity / @regression.')
+    }
+
     environment {
         // Marks CI mode for playwright.config.js (forbidOnly, retries, workers)
         CI = 'true'
-        // Pick the .env.<name> baseline (dev | qa | preprod; default qa)
-        // ENVIRONMENT = 'qa'
-        // Point at the instance under test; override per Jenkins job if needed
+        // Selects the .env.<name> baseline (dev | qa | preprod) via the
+        // ENVIRONMENT build parameter; falls back to qa on the very first run
+        // (before Jenkins has registered the parameters).
+        ENVIRONMENT = "${params.ENVIRONMENT ?: 'qa'}"
+        // Optional per-job overrides — real env vars beat the .env files:
         // ORANGEHRM_BASE_URL = 'https://opensource-demo.orangehrmlive.com'
         // ORANGEHRM_USERNAME = 'Admin'
         // ORANGEHRM_PASSWORD = 'admin123'
@@ -77,11 +91,16 @@ pipeline {
                 script {
                     // Confirm test execution stage started
                     env.TEST_EXECUTION_STARTED = 'true'
+
+                    // Map the SUITE parameter to a Playwright --grep filter:
+                    //   ALL → full suite (no filter) · SMOKE / SANITY / REGRESSION
+                    //   → --grep @smoke / @sanity / @regression
+                    def suite = (params.SUITE ?: 'ALL').toString().toUpperCase()
+                    def cmd = (suite == 'ALL') ? 'npx.cmd playwright test'
+                                               : "npx.cmd playwright test --grep @${suite.toLowerCase()}"
+                    echo "Suite: ${suite} | Command: ${cmd} | Environment: ${env.ENVIRONMENT}"
+                    bat cmd
                 }
-                // Full suite; single-tier runs append --grep:
-                //   @smoke (critical path) | @sanity (basic checks) | @regression (detailed)
-                // e.g. bat 'npx.cmd playwright test --grep @smoke'
-                bat 'npx.cmd playwright test'
             }
         }
     }

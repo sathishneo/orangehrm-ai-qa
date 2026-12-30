@@ -99,6 +99,19 @@ See `docs/architecture.md` for the full design document.
 artifacts. Reports only publish when cleanup succeeded and tests actually
 started (guard flags pattern).
 
+### Build parameters
+
+The pipeline is parameterized — pick values under **Build with Parameters**:
+
+| Parameter | Choices | Effect |
+|---|---|---|
+| `ENVIRONMENT` | `qa` (default) · `dev` · `preprod` | Selects the `.env.<name>` baseline that `utils/config.js` loads |
+| `SUITE` | `ALL` (default) · `SMOKE` · `SANITY` · `REGRESSION` | `ALL` runs the full suite; the others append `--grep @smoke` / `@sanity` / `@regression` |
+
+Jenkins registers the parameters on the **first run** with the updated
+Jenkinsfile (until then the defaults above apply); the resolved choice is
+echoed in the build log (`Suite: … | Command: … | Environment: …`).
+
 ### Jenkins job setup
 
 One-time configuration for the pipeline job (e.g. `orangehrm-ai-qa`):
@@ -113,10 +126,11 @@ One-time configuration for the pipeline job (e.g. `orangehrm-ai-qa`):
 3. **Required plugins**: Git + Pipeline (suggested-plugin set), **HTML
    Publisher** (for the `publishHTML` step) and **JUnit** (test-trend graph
    from `test-results/junit.xml`).
-4. No job-level environment variables are required — `utils/config.js`
-   falls back to `test-data/users.json` defaults. To test a different
-   instance, uncomment the `ORANGEHRM_*` entries in the Jenkinsfile
-   `environment {}` block.
+4. No job-level environment variables are required — the `ENVIRONMENT`
+   parameter selects the `.env.<name>` baseline and `utils/config.js`
+   falls back to `test-data/users.json` defaults. For per-job overrides,
+   uncomment the `ORANGEHRM_*` entries in the Jenkinsfile `environment {}`
+   block (real env vars beat the `.env` files).
 5. Optional: **Poll SCM** trigger `H/5 * * * *` for build-on-push behavior
    (webhooks require a publicly reachable Jenkins instance).
 
