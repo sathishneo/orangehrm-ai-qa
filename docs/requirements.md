@@ -1,7 +1,7 @@
 # Functional Requirements — OrangeHRM QA Scope
 
 Requirements the automated suite validates. Traceability: FR → scenario
-(`test-scenarios/test-scenarios.md`) → case (`test-cases/test-cases.md`).
+(`docs/test-scenarios.md`) → case (`docs/test-cases.md`).
 
 | FR | Requirement | Scenario | Automated coverage |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Requirements the automated suite validates. Traceability: FR → scenario
 | FR-03 | Empty credentials do not submit the login form | SC-01 | TC-04 |
 | FR-04 | Users can log out from the topbar user menu | SC-01 | TC-05 |
 | FR-05 | The dashboard renders its core widgets after login | SC-02 | TC-06 |
-| FR-06 | Side navigation reaches all core modules | SC-02 | TC-07, TC-17 |
+| FR-06 | Side navigation reaches all core modules | SC-02, SC-06 | TC-07, TC-17 |
 | FR-07 | Quick Launch shortcuts navigate to their modules | SC-02 | TC-08 |
 | FR-08 | The employee list displays records with pagination | SC-03 | TC-09 |
 | FR-09 | Admins can create an employee via the Add Employee form | SC-03 | TC-10 |

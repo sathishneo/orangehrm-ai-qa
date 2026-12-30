@@ -1,7 +1,7 @@
 # Test Scenarios — OrangeHRM
 
 Scenario catalog per module. Each scenario maps to one or more automated
-cases (see `test-cases/test-cases.md`).
+cases (see `docs/test-cases.md`).
 
 ## SC-01 Authentication
 - Login with valid credentials lands on the dashboard. `@smoke`

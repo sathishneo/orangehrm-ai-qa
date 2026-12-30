@@ -27,10 +27,15 @@ modules; visual regression; load testing; OAuth2 flows (demo does not expose
 
 ## 3. Environments
 
-| Env | Base URL | Credentials | Purpose |
-|---|---|---|---|
-| Demo (default) | https://opensource-demo.orangehrmlive.com | Admin / admin123 | Smoke + regression |
-| Custom | `ORANGEHRM_BASE_URL` | `ORANGEHRM_USERNAME/PASSWORD` | Dedicated instances |
+Selected via `ENVIRONMENT` (`dev` | `qa` | `preprod`; default `qa`) — each
+baseline lives in `.env.<name>`; real env vars (Jenkins/shell) override files.
+
+| Env | Baseline file | Base URL | Credentials | Purpose |
+|---|---|---|---|---|
+| dev | `.env.dev` | https://opensource-demo.orangehrmlive.com | Admin / admin123 | Local development |
+| qa (default) | `.env.qa` | https://opensource-demo.orangehrmlive.com | Admin / admin123 | Smoke + regression |
+| preprod | `.env.preprod` | staging URL (update placeholder) | staging account (update placeholder) | Pre-production validation |
+| Custom | env vars | `ORANGEHRM_BASE_URL` | `ORANGEHRM_USERNAME/PASSWORD` | Dedicated instances |
 
 ## 4. Entry / Exit criteria
 
@@ -54,5 +59,5 @@ published in Jenkins; failure evidence (trace/screenshot/video) archived.
 
 - Executable suite: `tests/` (UI) + `api-tests/` (API), 3 config projects.
 - Jenkins pipeline with JUnit + HTML publishing.
-- Planning artifacts (`requirements/`, `test-plans/`, `test-scenarios/`,
-  `test-cases/`) kept in sync as coverage grows.
+- Planning artifacts (`docs/`: requirements, test plan, scenarios, cases)
+  kept in sync as coverage grows.

@@ -11,19 +11,18 @@ Jenkins-ready reporting.
 orangehrm-ai-qa/
 ├── api-tests/              # API specs (project: api) — /web/index.php/api/v2
 ├── auth/                   # storageState artifacts (gitignored, .gitkeep tracked)
-├── docs/                   # architecture documentation
+├── docs/                   # all QA documentation: architecture, requirements,
+│                           #   test plan, scenarios, test cases
 ├── fixtures/               # extended Playwright test fixture (POM injection)
 ├── pages/                  # Page Object Models (one class per module)
 ├── reports/                # HTML report output (reports/html)
-├── requirements/           # functional requirements + traceability
-├── test-cases/             # test case matrix
 ├── test-data/              # JSON datasets (credentials, employees)
-├── test-plans/             # test plans
 ├── test-results/           # JUnit XML + failure artifacts
-├── test-scenarios/         # scenario catalog
 ├── tests/                  # UI specs + auth.setup.js (project: chromium)
 ├── utils/                  # config, data factory, API client, data loaders
-├── .env.example            # documented environment overrides
+├── .env.dev                # per-environment baselines selected via the
+├── .env.qa                 # ENVIRONMENT variable (dev|qa|preprod, default qa);
+├── .env.preprod            # personal overrides go in gitignored .env
 ├── Jenkinsfile             # Windows Jenkins pipeline
 ├── package.json            # scripts + @playwright/test (only dependency)
 └── playwright.config.js    # 3 projects: setup → chromium + api
@@ -45,15 +44,35 @@ npm run report                    # open the HTML report (reports/html)
 
 ## Configuration
 
-Everything is env-overridable (see `.env.example`; set real environment
-variables in CI/shell — no dotenv dependency):
+Everything is env-overridable — **no dotenv dependency**; `utils/config.js`
+parses env files itself. Resolution order (highest precedence wins):
+
+1. real environment variables (shell / Jenkins job environment)
+2. `.env` — local personal overrides (gitignored)
+3. `.env.<ENVIRONMENT>` — committed per-environment baseline
+4. built-in defaults (public demo instance)
+
+`ENVIRONMENT` picks the baseline file — `dev`, `qa` (default) or `preprod`:
+
+```bash
+npm test                              # qa baseline (default)
+ENVIRONMENT=preprod npm test          # bash / CI
+$env:ENVIRONMENT='preprod'; npm test  # PowerShell
+```
+
+| File | Purpose |
+|---|---|
+| `.env.dev` | local-development baseline |
+| `.env.qa` | QA baseline — public demo (default) |
+| `.env.preprod` | pre-production baseline (update placeholders) |
 
 | Variable | Default | Purpose |
 |---|---|---|
+| `ENVIRONMENT` | `qa` | Selects the `.env.<name>` baseline |
 | `ORANGEHRM_BASE_URL` | `https://opensource-demo.orangehrmlive.com` | Instance under test |
 | `ORANGEHRM_USERNAME` | `Admin` (from `test-data/users.json`) | Login user |
 | `ORANGEHRM_PASSWORD` | `admin123` (from `test-data/users.json`) | Login password |
-| `ORANGEHRM_AUTH_FILE` | `auth/orangehrm-admin.json` | storageState location |
+| `ORANGEHRM_AUTH_FILE` | `auth/orangehrm-admin.json` | storageState location (dev/preprod baselines use their own files) |
 
 ## Architecture (summary)
 
@@ -101,13 +120,14 @@ One-time configuration for the pipeline job (e.g. `orangehrm-ai-qa`):
 
 ## QA documentation
 
-Coverage is planned and tracked with plain markdown artifacts:
+All planning artifacts live in `docs/` alongside the architecture document:
 
-- `requirements/requirements.md` — functional + non-functional requirements
+- `docs/architecture.md` — framework design (layers, auth, API contract)
+- `docs/requirements.md` — functional + non-functional requirements
   (FR/NFR traceability)
-- `test-plans/test-plan.md` — scope, approach, risks, entry/exit criteria
-- `test-scenarios/test-scenarios.md` — scenario catalog (SC-xx) per module
-- `test-cases/test-cases.md` — case matrix (TC-xx) mapped to specs, projects
+- `docs/test-plan.md` — scope, approach, risks, entry/exit criteria
+- `docs/test-scenarios.md` — scenario catalog (SC-xx) per module
+- `docs/test-cases.md` — case matrix (TC-xx) mapped to specs, projects
   and tags
 
 Keep these in sync as coverage grows: new scenario → new case row → new spec.

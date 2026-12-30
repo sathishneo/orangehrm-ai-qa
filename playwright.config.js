@@ -9,11 +9,12 @@ import { config } from './utils/config.js';
  *  - chromium : UI tests (Page Object Model), reuses the saved session
  *  - api      : API tests against /web/index.php/api/v2, reuses the saved session
  *
- * Environment overrides (see .env.example and README):
+ * Environment overrides (see .env.dev / .env.qa / .env.preprod and README):
  *  ORANGEHRM_BASE_URL, ORANGEHRM_USERNAME, ORANGEHRM_PASSWORD, ORANGEHRM_AUTH_FILE
+ *  selected via ENVIRONMENT=dev|qa|preprod (default qa).
  *
- * Note: no dotenv dependency — set these as real environment variables in CI
- * (Jenkins) or shell sessions; defaults target the public demo instance.
+ * Note: no dotenv dependency — utils/config.js parses these .env files; set
+ * real environment variables in CI (Jenkins) or shell sessions to override.
  */
 export default defineConfig({
   testDir: './tests',

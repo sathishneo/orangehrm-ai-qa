@@ -7,6 +7,8 @@ pipeline {
     environment {
         // Marks CI mode for playwright.config.js (forbidOnly, retries, workers)
         CI = 'true'
+        // Pick the .env.<name> baseline (dev | qa | preprod; default qa)
+        // ENVIRONMENT = 'qa'
         // Point at the instance under test; override per Jenkins job if needed
         // ORANGEHRM_BASE_URL = 'https://opensource-demo.orangehrmlive.com'
         // ORANGEHRM_USERNAME = 'Admin'

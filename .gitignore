@@ -15,7 +15,9 @@ auth/*.json
 # Environment & secrets
 .env
 .env.*
-!.env.example
+!.env.dev
+!.env.qa
+!.env.preprod
 
 # Tooling & misc
 .playwright-mcp/

@@ -107,7 +107,9 @@ aligns with accessibility testing.
    register it in `fixtures/test.js`, add `tests/<module>.spec.js`.
 2. New endpoint → extend specs in `api-tests/` using `OrangeHrmApiClient`
    (`getJson`/`postJson` return `{ response, body }`).
-3. New environment → set `ORANGEHRM_BASE_URL` (and credentials) — no code
-   changes needed.
+3. New environment → add a `.env.<name>` baseline (selected via
+   `ENVIRONMENT=<name>`) or set `ORANGEHRM_BASE_URL` + credentials as real
+   env vars — no code changes needed. Precedence: real env vars > `.env` >
+   `.env.<name>` > built-in defaults.
 4. Tags: `@smoke` for critical-path tests (run via `npm run test:smoke`),
    untagged tests act as the regression suite.
