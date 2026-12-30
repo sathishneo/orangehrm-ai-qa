@@ -111,5 +111,6 @@ aligns with accessibility testing.
    `ENVIRONMENT=<name>`) or set `ORANGEHRM_BASE_URL` + credentials as real
    env vars — no code changes needed. Precedence: real env vars > `.env` >
    `.env.<name>` > built-in defaults.
-4. Tags: `@smoke` for critical-path tests (run via `npm run test:smoke`),
-   untagged tests act as the regression suite.
+4. Tags: `@smoke` = critical-path journeys, `@sanity` = quick basic-function
+   checks, `@regression` = detailed behaviour/contract checks — run via the
+   `test:smoke` / `test:sanity` / `test:regression` npm scripts.

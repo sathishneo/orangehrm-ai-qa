@@ -27,7 +27,7 @@ test.describe('PIM Employees API', () => {
     });
   });
 
-  test('GET /pim/employees respects the limit parameter', async ({ request }) => {
+  test('@sanity GET /pim/employees respects the limit parameter', async ({ request }) => {
     const api = new OrangeHrmApiClient(request, config.baseURL);
     const { response, body } = await api.getJson('/pim/employees', { limit: 5 });
 
@@ -52,7 +52,7 @@ test.describe('PIM Employees API', () => {
     });
   });
 
-  test('GET /pim/employees without a session returns 401', async () => {
+  test('@regression GET /pim/employees without a session returns 401', async () => {
     /* NOTE: request.newContext() inherits the project's storageState in
        recent Playwright versions — force an empty state so the context is
        genuinely unauthenticated. Verified live: 401 + { error: { status,
@@ -73,7 +73,7 @@ test.describe('PIM Employees API', () => {
     }
   });
 
-  test('invalid query parameter returns the 422 error contract', async ({ request }) => {
+  test('@regression invalid query parameter returns the 422 error contract', async ({ request }) => {
     const api = new OrangeHrmApiClient(request, config.baseURL);
     const { response, body } = await api.getJson('/pim/employees', {
       filters: 'invalid',

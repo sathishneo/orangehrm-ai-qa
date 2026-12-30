@@ -10,7 +10,7 @@ test.describe('Leave', () => {
     await expect(leavePage.leaveTable).toBeVisible();
   });
 
-  test('module tabs are available and navigable', async ({ leavePage }) => {
+  test('@sanity module tabs are available and navigable', async ({ leavePage }) => {
     await leavePage.goto();
 
     await expect(leavePage.applyTab).toBeVisible();
@@ -21,7 +21,7 @@ test.describe('Leave', () => {
     await expect(leavePage.heading).toBeVisible();
   });
 
-  test('apply tab opens the apply-leave form', async ({ leavePage, page }) => {
+  test('@sanity apply tab opens the apply-leave form', async ({ leavePage, page }) => {
     await leavePage.goto();
     await leavePage.openApplyLeave();
 

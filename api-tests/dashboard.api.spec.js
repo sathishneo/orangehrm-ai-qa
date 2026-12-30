@@ -22,7 +22,7 @@ test.describe('Dashboard API', () => {
     }
   });
 
-  test('shortcuts expose leave/time feature flags', async ({ request }) => {
+  test('@sanity shortcuts expose leave/time feature flags', async ({ request }) => {
     const api = new OrangeHrmApiClient(request, config.baseURL);
     const { response, body } = await api.getJson('/dashboard/shortcuts');
 
@@ -37,7 +37,7 @@ test.describe('Dashboard API', () => {
     });
   });
 
-  test('employees-on-leave accepts a date parameter', async ({ request }) => {
+  test('@sanity employees-on-leave accepts a date parameter', async ({ request }) => {
     const api = new OrangeHrmApiClient(request, config.baseURL);
     const today = new Date().toISOString().slice(0, 10);
 

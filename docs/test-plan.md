@@ -23,7 +23,8 @@ modules; visual regression; load testing; OAuth2 flows (demo does not expose
 - Single UI login persisted as `storageState`; UI + API projects reuse it.
 - Unique generated test data (factories) because the demo is shared and
   has no DELETE support.
-- Tags: `@smoke` = critical path; everything else = regression.
+- Tags: `@smoke` = critical path; `@sanity` = quick basic-function checks;
+  `@regression` = detailed behaviour/contract checks.
 
 ## 3. Environments
 

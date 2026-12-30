@@ -78,6 +78,9 @@ pipeline {
                     // Confirm test execution stage started
                     env.TEST_EXECUTION_STARTED = 'true'
                 }
+                // Full suite; single-tier runs append --grep:
+                //   @smoke (critical path) | @sanity (basic checks) | @regression (detailed)
+                // e.g. bat 'npx.cmd playwright test --grep @smoke'
                 bat 'npx.cmd playwright test'
             }
         }

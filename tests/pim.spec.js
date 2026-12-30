@@ -40,7 +40,7 @@ test.describe('PIM', () => {
     await expect(pimPage.employeeRow(employee.firstName)).toBeVisible();
   });
 
-  test('empty-name submit is blocked by validation — stays on the form', async ({ pimPage, page }) => {
+  test('@regression empty-name submit is blocked by validation — stays on the form', async ({ pimPage, page }) => {
     await pimPage.gotoAddEmployeeForm();
 
     await expect(pimPage.formHeading).toBeVisible();
@@ -51,7 +51,7 @@ test.describe('PIM', () => {
     await expect(pimPage.formHeading).toBeVisible();
   });
 
-  test('search filters the employee list by unique name', async ({ pimPage }) => {
+  test('@regression search filters the employee list by unique name', async ({ pimPage }) => {
     const employee = buildUiEmployee();
 
     await pimPage.gotoEmployeeList();

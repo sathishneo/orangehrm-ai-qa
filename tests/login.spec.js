@@ -22,7 +22,7 @@ test.describe('Login', () => {
   });
 
   for (const invalid of users.invalid) {
-    test(`invalid credentials are rejected: ${invalid.label}`, async ({ loginPage, page }) => {
+    test(`@regression invalid credentials are rejected: ${invalid.label}`, async ({ loginPage, page }) => {
       await loginPage.goto();
       await loginPage.login(invalid.username, invalid.password);
 
@@ -32,7 +32,7 @@ test.describe('Login', () => {
     });
   }
 
-  test('empty credentials keep the user on the login form', async ({ loginPage, page }) => {
+  test('@regression empty credentials keep the user on the login form', async ({ loginPage, page }) => {
     await loginPage.goto();
     await loginPage.login(users.empty.username, users.empty.password);
 

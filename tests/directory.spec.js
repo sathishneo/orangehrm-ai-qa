@@ -11,7 +11,7 @@ test.describe('Directory', () => {
     await expect(directoryPage.employeeCards.first()).toBeVisible();
   });
 
-  test('employee cards render names and profile pictures', async ({ directoryPage }) => {
+  test('@sanity employee cards render names and profile pictures', async ({ directoryPage }) => {
     await directoryPage.goto();
 
     /* The demo directory is populated; expect several cards, not just one */

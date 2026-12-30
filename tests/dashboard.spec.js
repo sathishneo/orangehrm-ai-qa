@@ -14,7 +14,7 @@ test.describe('Dashboard', () => {
     await expect(dashboardPage.locationDistributionWidget).toBeVisible();
   });
 
-  test('side navigation reaches every core module', async ({ dashboardPage, page }) => {
+  test('@sanity side navigation reaches every core module', async ({ dashboardPage, page }) => {
     await page.goto('/web/index.php/dashboard/index');
 
     for (const moduleName of ['PIM', 'Leave', 'Directory', 'Recruitment']) {
@@ -23,7 +23,7 @@ test.describe('Dashboard', () => {
     }
   });
 
-  test('quick launch shortcut opens the leave module', async ({ dashboardPage, page }) => {
+  test('@sanity quick launch shortcut opens the leave module', async ({ dashboardPage, page }) => {
     await page.goto('/web/index.php/dashboard/index');
 
     await dashboardPage.applyLeaveShortcut.click();

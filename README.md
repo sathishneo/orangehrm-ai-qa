@@ -35,7 +35,9 @@ npm ci                            # install dependencies
 npx playwright install chromium   # install browser (once per machine)
 
 npm test                          # full suite (setup + UI + API)
-npm run test:smoke                # @smoke-tagged tests only
+npm run test:smoke                # @smoke-tagged tests only (critical path)
+npm run test:sanity               # @sanity-tagged tests only (basic checks)
+npm run test:regression           # @regression-tagged tests only (detailed)
 npm run test:ui                   # chromium (UI) project only
 npm run test:api                  # api project only
 npm run test:headed               # watch UI tests run

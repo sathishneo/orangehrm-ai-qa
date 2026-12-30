@@ -2,7 +2,7 @@ import { test, expect } from '../fixtures/test.js';
 
 /** Recruitment module coverage (smoke-level: module reachability). */
 test.describe('Recruitment', () => {
-  test('module opens from the side navigation', async ({ dashboardPage, page }) => {
+  test('@sanity module opens from the side navigation', async ({ dashboardPage, page }) => {
     await page.goto('/web/index.php/dashboard/index');
 
     await dashboardPage.navigateToModule('Recruitment');
